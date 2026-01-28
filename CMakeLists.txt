@@ -1,5 +1,5 @@
 # CMakeLists.txt for event package. It creates a library with dictionary and a main program
-cmake_minimum_required(VERSION 3.0 FATAL_ERROR)
+cmake_minimum_required(VERSION 3.10 FATAL_ERROR)
 project(Pluto
     VERSION 6.2.2
     LANGUAGES CXX
@@ -10,7 +10,7 @@ include(CTest)
 
 option(MULTISLOT "Allow to install several Pluto versions ito same DESTDIR" OFF)
 if (MULTISLOT)
-    set(PLUTO_SLOT Pluto-${PROJECT_VERSION})
+    set(PLUTO_SLOT "Pluto-${PROJECT_VERSION}/")
 endif()
 
 ###########################################################
@@ -114,7 +114,7 @@ macro(add_plugin plugin_target)
     endforeach()
 
     install(DIRECTORY include/
-        DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PLUTO_SLOT}/plugins
+        DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/${PLUTO_SLOT}plugins
     )
 
     target_include_directories(Pluto
@@ -130,7 +130,7 @@ macro(add_plugin plugin_target)
 
     if (IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/macros)
         install(DIRECTORY macros/
-            DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/${PLUTO_SLOT}/macros/plugins/${plugin_target})
+            DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/${PLUTO_SLOT}macros/plugins/${plugin_target})
     endif()
 
     # dynamically generate source files and Plugins LinkDef
