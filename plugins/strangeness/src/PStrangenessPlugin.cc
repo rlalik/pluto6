@@ -248,6 +248,36 @@ Bool_t PStrangenessPlugin::ExecCommand(const char *command, Double_t) {
                 return kFALSE;
             }
 
+            if (makeStaticData()->AddParticle(77, "Lambda1385", 1.385) > 0) {
+                makeStaticData()->AddAlias("Lambda1385", "Lambda(1385)");
+
+                makeStaticData()->SetParticleTotalWidth("Lambda1385", 0.05);
+                makeStaticData()->SetParticleBaryon("Lambda1385", 1);
+                makeStaticData()->SetParticleSpin("Lambda1385", 1);
+                makeStaticData()->SetParticleParity("Lambda1385", -1);
+
+                if (hyperon_hadron_decays) {
+                    makeStaticData()->AddDecay("Lambda(1385) --> Sigma+ + pi-",   "Lambda1385", "Sigma+,pi-", 1. / 3);
+                    makeStaticData()->AddDecay("Lambda(1385) --> Sigma- + pi+",   "Lambda1385", "Sigma-,pi+", 1. / 3);
+                    makeStaticData()->AddDecay("Lambda(1385) --> Sigma0 + pi0",   "Lambda1385", "Sigma0,pi0", 1. / 3);
+                }
+
+                if (hyperon_photon_decays) {
+                    makeStaticData()->AddDecay("Lambda(1385) --> Lambda + gamma", "Lambda1385", "Lambda,g",   0.0085);
+                    makeStaticData()->AddDecay("Lambda(1385) --> Sigma(1385)0 + gamma", "Lambda1385", "Sigma13850,g",   0.0085);
+                }
+
+                if (hyperon_dalitz_decays) {
+                    makeStaticData()->AddDecay("Lambda(1385) --> Lambda + dilepton", "Lambda1385", "Lambda,dilepton", 0.0085 / 137.);
+
+                    PResonanceDalitz * dalitz = new PResonanceDalitz("Lambda1385_dalitz@Lambda1385_to_Lambda_dilepton", "dgdm from Zetenyi/Wolf", -1);
+                    dalitz->setGm(0.719);
+                    makeDistributionManager()->Add(dalitz);
+                }
+            } else {
+                Error("ExecCommand", "PIDs blocked, plugin disabled");
+                return kFALSE;
+            }
 
             if (makeStaticData()->AddParticle(79, "Delta2050++", 2.05) > 0) {
                 makeStaticData()->AddAlias("Delta2050++", "Delta(2050)++");
